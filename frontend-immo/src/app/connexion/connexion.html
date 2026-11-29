@@ -1,0 +1,31 @@
+<section>
+  <h1>Connexion</h1>
+
+  <form #form="ngForm" (ngSubmit)="valider(form)">
+    <label>
+      E-mail
+      <input type="email" name="email" [(ngModel)]="email" required email>
+    </label>
+
+    <label>
+      Mot de passe
+      <input type="password" name="motDePasse" autocomplete="current-password"
+        [(ngModel)]="motDePasse" required>
+    </label>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || envoiEnCours">
+        {{ envoiEnCours ? 'Connexion…' : 'Se connecter' }}
+      </button>
+      <button type="button" (click)="annule.emit()">Annuler</button>
+    </div>
+  </form>
+
+  @if (erreur) {
+    <p role="alert">{{ erreur }}</p>
+  }
+
+  <p>Pas encore de compte ?
+    <a href="#" (click)="$event.preventDefault(); versInscription.emit()">S’inscrire</a>
+  </p>
+</section>

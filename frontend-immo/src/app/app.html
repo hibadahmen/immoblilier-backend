@@ -1,0 +1,237 @@
+<app-menu-principal
+  [espace]="espace"
+  [page]="page === 'biens' || page === 'demandes' ? page : null"
+  [estInscrit]="profil !== null"
+  [demandesEnAttente]="demandesEnAttente"
+  (pageChange)="ouvrirPage($event)"
+  (inscriptionClick)="ouvrirInscription()"
+  (connexionClick)="ouvrirPage('connexion')"
+  (deconnexionClick)="deconnecter()">
+</app-menu-principal>
+<main>
+
+  @if (confirmation) {
+    <p class="confirmation" role="status">{{ confirmation }}</p>
+  }
+@if (page === 'contact') {
+  <app-contact></app-contact>
+} @else if (page === 'connexion') {
+  <app-connexion
+    (connecte)="terminerConnexion($event)"
+    (annule)="ouvrirPage('biens')"
+    (versInscription)="ouvrirInscription()">
+  </app-connexion>
+} @else if (page === 'inscription') {
+  <app-inscription
+    (inscrit)="terminerInscription($event)"
+    (annule)="ouvrirPage('biens')">
+  </app-inscription>
+} @else if (page === 'biens') {
+    @if (espace === 'locataire') {
+      <section id="haut-accueil" class="accueil-hero">
+        <div class="accueil-texte">
+          <h1>Trouvez votre<br>prochain logement</h1>
+          <p>Recherchez une location selon votre ville et votre budget.</p>
+        </div>
+
+        <div class="recherche-accueil">
+          <label>
+            Ville
+            <input type="text" [(ngModel)]="ville" placeholder="Ex. Djerba">
+          </label>
+
+          <label>
+            Budget maximum (DT)
+            <input type="number" min="0" [(ngModel)]="prixMax" placeholder="Ex. 900">
+          </label>
+
+          <button type="button" (click)="reinitialiserFiltres()">
+            Réinitialiser
+          </button>
+        </div>
+      </section>
+
+      @if (bienChoisi; as bien) {
+        <form class="carte formulaire" #demandeForm="ngForm" (ngSubmit)="envoyerDemande()">
+          <h2>Demande pour {{ bien.titre }}</h2>
+
+          <div class="champs">
+            <label>
+              Date de début
+              <input type="date" name="dateDebut"
+                [(ngModel)]="formulaireDemande.dateDebut" required>
+            </label>
+
+            <label>
+              Date de fin
+              <input type="date" name="dateFin"
+                [attr.min]="formulaireDemande.dateDebut || null"
+                [(ngModel)]="formulaireDemande.dateFin" required>
+            </label>
+          </div>
+
+          @if (datesInvalides) {
+            <p class="erreur" role="alert">
+              La date de fin doit être égale ou postérieure à la date de début.
+            </p>
+          }
+
+          <label>
+            Message
+            <textarea name="message" rows="3"
+              [(ngModel)]="formulaireDemande.message" required></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="actif"
+              [disabled]="demandeForm.invalid || datesInvalides || !formulaireDemande.message.trim()">
+              Envoyer la demande
+            </button>
+
+            <button type="button" (click)="bienChoisi = null">Annuler</button>
+          </div>
+        </form>
+      }
+
+     <h2 id="catalogue" class="titre-catalogue">Biens à louer</h2>
+    } @else {
+      <h1>Mes biens</h1>
+
+      <form class="carte formulaire" #bienForm="ngForm" (ngSubmit)="enregistrerBien()">
+        <h2>{{ formulaireBien.id ? 'Modifier le bien' : 'Ajouter un bien' }}</h2>
+
+        <div class="champs">
+          <label>
+            Titre
+            <input name="titre" [(ngModel)]="formulaireBien.titre" required>
+          </label>
+
+          <label>
+            Ville
+            <input name="ville" [(ngModel)]="formulaireBien.ville" required>
+          </label>
+
+          <label>
+            Adresse
+            <input name="adresse" [(ngModel)]="formulaireBien.adresse" required>
+          </label>
+
+          <label>
+            Prix (DT)
+            <input type="number" name="prix" min="0" step="0.01"
+              [(ngModel)]="formulaireBien.prix" required>
+          </label>
+
+          <label>
+            Nombre de chambres
+            <input type="number" name="nombreChambres" min="0" step="1"
+              [(ngModel)]="formulaireBien.nombreChambres" required>
+          </label>
+
+          <label>
+            Statut
+            <select name="statut" [(ngModel)]="formulaireBien.statut">
+              <option value="DISPONIBLE">Disponible</option>
+              <option value="LOUE">Loué</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Description
+          <textarea name="description" rows="3"
+            [(ngModel)]="formulaireBien.description" required></textarea>
+        </label>
+
+        <label>
+          Photo du bien
+          <input type="file" accept="image/*" (change)="choisirPhoto($event)">
+        </label>
+
+        @if (formulaireBien.photo; as photo) {
+          <img [src]="photo" alt="Aperçu de la photo du bien" width="160">
+        }
+
+        <div class="actions">
+          <button type="submit" class="actif" [disabled]="bienForm.invalid">
+            Enregistrer
+          </button>
+
+          @if (formulaireBien.id) {
+            <button type="button" (click)="annulerModification()">Annuler</button>
+          }
+        </div>
+      </form>
+    }
+
+    <div class="grille">
+      @for (bien of (espace === 'locataire' ? biensFiltres : biens); track bien.id) {
+        <article class="carte">
+          <app-carte-bien [bien]="bien"></app-carte-bien>
+
+          @if (espace === 'proprietaire') {
+            <div class="actions">
+              <button type="button" (click)="modifierBien(bien)">Modifier</button>
+              <button type="button" class="danger" (click)="supprimerBien(bien)">
+                Supprimer
+              </button>
+            </div>
+          } @else if (bien.statut === 'DISPONIBLE') {
+            <button type="button" class="actif" (click)="choisirBien(bien)">
+              Demander ce bien
+            </button>
+          }
+        </article>
+      } @empty {
+        <p class="catalogue-vide">
+          @if (espace === 'proprietaire') {
+            Aucun bien ajouté. Utilisez le formulaire pour ajouter votre premier bien.
+          } @else if (biens.length === 0) {
+            Aucun bien publié pour le moment.
+          } @else {
+            Aucun bien ne correspond à ces filtres.
+          }
+        </p>
+      }
+    </div>
+
+    @if (espace === 'locataire') {
+      <app-a-propos id="a-propos"></app-a-propos>
+    }
+  } @else {
+    <h1>{{ espace === 'locataire' ? 'Mes demandes' : 'Demandes reçues' }}</h1>
+
+    @for (demande of demandes; track demande.id) {
+      <article class="carte">
+        <span class="badge">{{ libellesStatut[demande.statut] }}</span>
+        <h2>{{ demande.bienTitre }}</h2>
+
+        @if (espace === 'proprietaire') {
+          <p><strong>{{ demande.prenom }} {{ demande.nom }}</strong></p>
+          <p>{{ demande.email }} · {{ demande.telephone }}</p>
+        }
+
+        <p>Du {{ demande.dateDebut }} au {{ demande.dateFin }}</p>
+        <p class="texte">{{ demande.message }}</p>
+
+        @if (espace === 'proprietaire' && demande.statut === 'EN_ATTENTE') {
+          <div class="actions">
+            <button type="button" class="actif" (click)="traiterDemande(demande, 'ACCEPTEE')">
+              Accepter
+            </button>
+
+            <button type="button" class="danger" (click)="traiterDemande(demande, 'REJETEE')">
+              Rejeter
+            </button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p>Aucune demande pour le moment.</p>
+    }
+  }
+</main>
+
+@if (espace === 'locataire' && page === 'biens') {
+  <app-footer (contactClick)="ouvrirPage('contact')"></app-footer>
+}

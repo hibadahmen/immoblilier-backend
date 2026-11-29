@@ -1,0 +1,256 @@
+:host {
+  display: block;
+width: 100%;
+  min-height: 100vh;
+  background: #f3f5f1;
+  color: #202c26;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.entete {
+  background: white;
+  border-bottom: 1px solid #d6dfd8;
+}
+
+.entete-contenu,
+main {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 64px);
+  box-sizing: border-box;
+}
+
+.entete-contenu,
+nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.entete-contenu {
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.entete strong {
+  color: #24543e;
+  font-size: 1.2rem;
+}
+
+main {
+  padding-block: 1.25rem 3rem;
+}
+
+.navigation {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h2 {
+  margin: 0.45rem 0;
+  font-size: 1.2rem;
+}
+
+.carte {
+  min-width: 0;
+  margin-bottom: 1rem;
+  padding: 1.2rem;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: white;
+}
+
+.grille,
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.filtres label {
+  flex: 1 1 180px;
+}
+
+label,
+.formulaire {
+  display: grid;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+.formulaire {
+  gap: 1rem;
+}
+
+input,
+select,
+textarea,
+button {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #b9c8be;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button.actif {
+  border-color: #24543e;
+  background: #24543e;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.danger,
+.erreur {
+  color: #9a2e28;
+}
+
+.badge,
+.confirmation {
+  background: #e3efe7;
+  color: #24543e;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.confirmation {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.texte {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.accueil-hero {
+  display: grid;
+  align-content: end;
+  gap: 2rem;
+  min-height: 430px;
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border-radius: 20px;
+  background-color: #102b42;
+  background-image:
+    linear-gradient(90deg, rgb(10 30 48 / 92%), rgb(10 30 48 / 25%)),
+    url('/maison-accueil.jpg');
+  background-position: center;
+  background-size: cover;
+  color: white;
+}
+
+.accueil-texte h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.accueil-texte p {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  line-height: 1.5;
+}
+
+.recherche-accueil {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 1rem;
+  max-width: 760px;
+  padding: 1rem;
+  border-radius: 14px;
+  background: white;
+  color: #102b42;
+}
+
+.recherche-accueil button {
+  border-color: #102b42;
+  background: #102b42;
+  color: white;
+}
+
+.titre-catalogue {
+  margin: 2rem 0 1rem;
+  color: #102b42;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.catalogue-vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: white;
+}
+
+@media (max-width: 600px) {
+  .accueil-hero {
+    min-height: 380px;
+    background-position: 62% center;
+  }
+
+  .recherche-accueil {
+    grid-template-columns: 1fr;
+  }
+}
+.grille {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  align-items: stretch;
+}
+
+.grille > .carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 0;
+}
+
+.grille > .carte > app-carte-bien {
+  flex: 1;
+}
+
+.grille > .carte > button {
+  align-self: flex-start;
+}

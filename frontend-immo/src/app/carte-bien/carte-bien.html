@@ -1,0 +1,17 @@
+@if (bien.photo; as photo) {
+  <img class="photo" [src]="photo" [alt]="bien.titre" loading="lazy">
+} @else {
+  <div class="photo-indisponible">Photo indisponible</div>
+}
+
+<div class="infos">
+  <span class="statut" [class.loue]="bien.statut === 'LOUE'">
+    {{ bien.statut === 'DISPONIBLE' ? 'Disponible' : 'Loué' }}
+  </span>
+
+  <h2>{{ bien.titre }}</h2>
+  <p class="adresse">{{ bien.adresse }}, {{ bien.ville }}</p>
+  <p>{{ bien.nombreChambres }} chambre(s)</p>
+  <p class="description">{{ bien.description }}</p>
+  <p class="prix">{{ bien.prix }} DT</p>
+</div>

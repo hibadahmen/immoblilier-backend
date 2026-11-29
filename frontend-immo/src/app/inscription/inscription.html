@@ -1,0 +1,48 @@
+<section>
+  <h1>Inscription</h1>
+
+<form #form="ngForm" (ngSubmit)="valider(form)">
+    <label>
+      Prénom
+      <input name="prenom" [(ngModel)]="profil.prenom" required>
+    </label>
+
+    <label>
+      Nom
+      <input name="nom" [(ngModel)]="profil.nom" required>
+    </label>
+
+    <label>
+      E-mail
+      <input type="email" name="email" [(ngModel)]="profil.email" required email>
+    </label>
+
+    <label>
+      Téléphone
+      <input type="tel" name="telephone" [(ngModel)]="profil.telephone" required>
+    </label>
+
+    <label>
+      Type de compte
+      <select name="role" [(ngModel)]="profil.role">
+        <option value="locataire">Locataire</option>
+        <option value="proprietaire">Propriétaire</option>
+      </select>
+    </label>
+    <label>
+      Mot de passe
+      <input type="password" name="motDePasse" autocomplete="new-password"
+        [(ngModel)]="motDePasse" required>
+    </label>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || envoiEnCours">
+        {{ envoiEnCours ? 'Inscription en cours…' : 'S’inscrire' }}
+      </button>
+      <button type="button" (click)="annule.emit()">Annuler</button>
+    </div>
+  </form>
+  @if (erreur) {
+    <p role="alert">{{ erreur }}</p>
+  }
+</section>

@@ -1,0 +1,36 @@
+<header class="entete">
+  <div class="barre">
+    <strong class="marque">Dari</strong>
+
+    <nav class="pages" aria-label="Pages de l’espace">
+      <button type="button"
+        [class.actif]="page === 'biens'"
+        [attr.aria-current]="page === 'biens' ? 'page' : null"
+        (click)="pageChange.emit('biens')">
+        {{ espace === 'locataire' ? 'Accueil' : 'Mes biens' }}
+      </button>
+
+      <button type="button"
+        [class.actif]="page === 'demandes'"
+        [attr.aria-current]="page === 'demandes' ? 'page' : null"
+        (click)="pageChange.emit('demandes')">
+        {{ espace === 'locataire' ? 'Mes demandes' : 'Demandes reçues' }}
+
+        @if (espace === 'proprietaire' && demandesEnAttente > 0) {
+          <span class="badge">{{ demandesEnAttente }} en attente</span>
+        }
+      </button>
+    </nav>
+
+    <div class="espaces">
+      @if (estInscrit) {
+        <button type="button" (click)="deconnexionClick.emit()">Déconnexion</button>
+      } @else {
+        <button type="button" (click)="connexionClick.emit()">Se connecter</button>
+        <button type="button" class="actif" (click)="inscriptionClick.emit()">
+          S’inscrire
+        </button>
+      }
+    </div>
+  </div>
+</header>

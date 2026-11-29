@@ -1,0 +1,51 @@
+<section class="contact">
+  <h1>Contactez-nous</h1>
+  <p>Une question sur un logement ou un problème avec votre demande de location ? Écrivez à Dari.</p>
+
+  <form #contactForm="ngForm" (ngSubmit)="envoyer(contactForm)">
+    <fieldset [disabled]="envoiEnCours">
+      <label>
+        Type de demande
+        <select name="type" [(ngModel)]="formulaire.type" required>
+          <option value="MESSAGE">Message</option>
+          <option value="RECLAMATION">Réclamation</option>
+        </select>
+      </label>
+
+      <div class="coordonnees">
+        <label>
+          Nom complet
+          <input name="nom" autocomplete="name" [(ngModel)]="formulaire.nom" required>
+        </label>
+
+        <label>
+          E-mail
+          <input type="email" name="email" autocomplete="email"
+            [(ngModel)]="formulaire.email" required email>
+        </label>
+      </div>
+
+      <label>
+        Sujet
+        <input name="sujet" [(ngModel)]="formulaire.sujet" required>
+      </label>
+
+      <label>
+        {{ formulaire.type === 'RECLAMATION' ? 'Décrivez le problème' : 'Votre message' }}
+        <textarea name="message" rows="6" [(ngModel)]="formulaire.message" required></textarea>
+      </label>
+
+      <button type="submit" [disabled]="contactForm.invalid || envoiEnCours">
+        {{ envoiEnCours ? 'Envoi en cours…' : 'Envoyer' }}
+      </button>
+    </fieldset>
+  </form>
+
+  @if (confirmation) {
+    <p class="confirmation" role="status">{{ confirmation }}</p>
+  }
+
+  @if (erreur) {
+    <p class="erreur" role="alert">{{ erreur }}</p>
+  }
+</section>

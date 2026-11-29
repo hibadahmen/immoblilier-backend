@@ -1,0 +1,99 @@
+.a-propos {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.85fr;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-block: 2.5rem 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: #f6f0e8;
+  color: #25332c;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: 48px 20px 48px 20px;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #e9ddca;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0.75rem 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.85rem, 3vw, 3rem);
+  line-height: 1.08;
+}
+
+p {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+a {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: #24543e;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.avantages {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 1px solid #ddd2c3;
+  list-style: none;
+}
+
+.avantages li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.icone {
+  display: grid;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9ddca;
+  font-size: 1.2rem;
+}
+
+.avantages p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+  .a-propos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .avantages {
+    grid-column: 1 / -1;
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid #ddd2c3;
+  }
+}
+
+@media (max-width: 560px) {
+  .a-propos {
+    grid-template-columns: 1fr;
+  }
+}

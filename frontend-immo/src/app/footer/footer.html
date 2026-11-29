@@ -1,0 +1,39 @@
+<footer class="pied-page">
+  <div class="footer-contenu">
+    <img class="footer-photo"
+      src="/footer-image.jpg"
+      alt=""
+      loading="lazy">
+
+    <div class="footer-presentation">
+      <p class="footer-intro">Contactez Dari</p>
+      <h2>Trouvez votre prochain logement</h2>
+      <p>Une question sur un logement ou votre demande de location ?</p>
+    </div>
+
+    <address class="footer-contact">
+      <a href="mailto:contact@example.com">contact@example.com</a>
+      <a class="footer-bouton" href="mailto:contact@example.com">
+            <button type="button" class="footer-bouton" (click)="contactClick.emit()">
+      Nous contacter <span aria-hidden="true">→</span>
+    </button>
+
+      </a>
+    </address>
+  </div>
+
+  <div class="footer-bas">
+    <strong class="footer-marque">Dari</strong>
+
+    <nav aria-label="Liens de pied de page">
+      <a href="#haut-accueil">Accueil</a>
+      <a href="#catalogue">Biens à louer</a>
+      <a href="#a-propos">À propos</a>
+        <button type="button" class="footer-bouton" (click)="contactClick.emit()">
+          Nous contacter <span aria-hidden="true">→</span>
+        </button>
+    </nav>
+
+    <small>© Dari. Tous droits réservés.</small>
+  </div>
+</footer>
